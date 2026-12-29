@@ -9,12 +9,14 @@ CONFIG_BTDM_CTRL_MODE_BTDM=n
 CONFIG_XTAL_FREQ_AUTO=y
 CONFIG_XTAL_FREQ=0
 
-# ESP32-WROOM uses 4MB
-#CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
-#CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
-# Arduino Nano connect Nina Module has 2MB
-#CONFIG_ESPTOOLPY_FLASHSIZE_2MB=y
-#CONFIG_ESPTOOLPY_FLASHSIZE="2MB"
+# Module: FLipMouse v3 (Arduino Nano RP2040 Connect with uBlox NINA module). For another one, please use "idf.py menuconfig"
+CONFIG_USE_AS_FLIPMOUSE_FABI=y
+CONFIG_MODULE_NANO=y
+
+# Arduino Nano connect Nina Module has 2MB, this also works with modules with more memory
+CONFIG_ESPTOOLPY_FLASHSIZE_2MB=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
 
 # automatic flash size update when esptool is used, used for detecting board
 CONFIG_ESPTOOLPY_HEADER_FLASHSIZE_UPDATE=y
@@ -25,3 +27,20 @@ CONFIG_MODULE_USEMOUSE=y
 CONFIG_MODULE_USEJOYSTICK=y
 
 CONFIG_BT_BLE_42_FEATURES_SUPPORTED=y
+
+# needed for reading the names of paired hosts
+CONFIG_BT_GATTC_ENABLE=y
+# same number as CONFIG_BTDM_CTRL_BLE_MAX_CONN
+CONFIG_BT_ACL_CONNECTIONS=3
+# more free memory
+CONFIG_BT_BLE_DYNAMIC_ENV_MEMORY=y
+
+# Web GUI via Wi-Fi: only one phone or computer, but its browser opens many connections. Buffers are small because Bluetooth needs a lot of memory
+CONFIG_LWIP_MAX_SOCKETS=16
+CONFIG_LWIP_IPV6=n
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=2048
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=6
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=12
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_ENABLE_WPA3_SAE=n
+CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT=n

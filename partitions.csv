@@ -1,0 +1,10 @@
+# Partitions of the FLipMouse / FABI module, fits to https://github.com/asterics/esp32_addon_bootloader (updates via the USB port of the FLipMouse)
+#
+# This updater uses the range 0x10000 - 0x4ffff. It is not listed here, otherwise the program would be written to its place.
+# "idf.py app-flash" only writes the program and keeps the updater, "idf.py flash" also replaces the partition table: the updater isn't found any more.
+#
+# Name,   Type, SubType, Offset,  Size
+nvs,      data, nvs,     0x9000,  0x4000
+otadata,  data, ota,     0xd000,  0x2000
+phy_init, data, phy,     0xf000,  0x1000
+ota_0,    app,  ota_0,   0x50000, 0x1B0000

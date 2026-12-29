@@ -74,6 +74,17 @@ menu "esp32_mouse_keyboard / FLipMouse & FABI config"
 		help
 			Enable the Joystick interface for Bluetooth.
 			
+	config MODULE_WIFI
+		bool "Web GUI via Wi-Fi"
+		default y if MODULE_NANO
+		default n
+		select HTTPD_WS_SUPPORT
+		select HTTPD_WS_PRE_HANDSHAKE_CB_SUPPORT
+		select HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT
+		help
+			The module can create a Wi-Fi network and host the web GUI of the
+			FLipMouse. Needs a fast serial connection to the FLipMouse.
+
 	config MODULE_BT_PAIRING
 		bool "Disable pairing by default, enabled by command"
 		default n

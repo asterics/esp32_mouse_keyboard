@@ -86,6 +86,7 @@ typedef union {
     struct hidd_connect_evt_param {
         uint16_t conn_id;
         esp_bd_addr_t remote_bda;                   /*!< HID Remote bluetooth connection index */
+        esp_ble_addr_type_t addr_type;              /*!< Type of the address */
     } connect;									    /*!< HID callback param of ESP_HIDD_EVENT_CONNECT */
 
     /**
@@ -100,6 +101,8 @@ typedef union {
      * @brief ESP_HIDD_EVENT_DISCONNECT
 	 */
     struct hidd_disconnect_evt_param {
+        uint16_t conn_id;
+        int reason;                                 /*!< see esp_gatt_conn_reason_t */
         esp_bd_addr_t remote_bda;                   /*!< HID Remote bluetooth device address */
     } disconnect;									/*!< HID callback param of ESP_HIDD_EVENT_DISCONNECT */
 
